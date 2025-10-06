@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filosofi Open Source - Najlaa Nafisha Aulia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #4A6FA5;
+            --secondary: #6B8CBC;
+            --light: #F0F4F8;
+            --dark: #2C3E50;
+            --text: #34495E;
+        }
+
+        body {
+            background: #f8fafc;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 15px rgba(74, 111, 165, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            background: rgba(74, 111, 165, 0.1);
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 8rem 0 4rem;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 4rem 0;
+        }
+
+        .filosofi-intro {
+            text-align: center;
+            margin-bottom: 4rem;
+            padding: 0 2rem;
+        }
+
+        .filosofi-intro h2 {
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .filosofi-intro p {
+            color: var(--text);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .prinsip-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .prinsip-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+        }
+
+        .prinsip-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--primary);
+        }
+
+        .prinsip-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 15px 40px rgba(74, 111, 165, 0.2);
+        }
+
+        .prinsip-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        .prinsip-card h3 {
+            color: var(--dark);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .prinsip-card p {
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        .prioritas-section {
+            background: white;
+            border-radius: 20px;
+            padding: 3.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-top: 3rem;
+            border-left: 5px solid var(--primary);
+        }
+
+        .prioritas-section h2 {
+            color: var(--dark);
+            margin-bottom: 2rem;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+
+        .prioritas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .prioritas-item {
+            padding: 1.5rem;
+            background: rgba(74, 111, 165, 0.03);
+            border-radius: 12px;
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(74, 111, 165, 0.1);
+        }
+
+        .prioritas-item:hover {
+            transform: translateX(5px);
+        }
+
+        .prioritas-item h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .prioritas-item h4 i {
+            font-size: 1.2rem;
+        }
+
+        .prioritas-item p {
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            font-weight: 600;
+            box-shadow: 0 5px 20px rgba(74, 111, 165, 0.3);
+        }
+
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(74, 111, 165, 0.4);
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .prinsip-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .prioritas-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filosofi-intro {
+                padding: 0 1rem;
+            }
+            
+            .prinsip-card, .prioritas-section {
+                padding: 2rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo"></div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="tentang.html">Tentang Saya</a></li>
+                    <li><a href="kekuatan.html">Kekuatan Pendatar</a></li>
+                    <li><a href="kapita.html">Kapita Selekta</a></li>
+                    <li><a href="analisis.html">Analisis Bisnis</a></li>
+                    <li><a href="filosofi.html">Filosofi Open Source</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Filosofi Open Source</h1>
+            <p>Pendekatan kolaboratif dalam pengembangan UI/UX dan teknologi</p>
+        </div>
+    </section>
+
+    <section class="content">
+        <div class="container">
+            <div class="filosofi-intro">
+                <h2>Pendekatan Saya terhadap Open Source</h2>
+                <p>Dalam perjalanan akademik dan pengembangan keterampilan UI/UX, saya mengadopsi filosofi open source sebagai pendekatan untuk belajar, berkolaborasi, dan berkontribusi pada komunitas desain dan teknologi. Filosofi ini tidak hanya tentang kode yang terbuka, tetapi juga tentang mindset berbagi dan berkembang bersama.</p>
+            </div>
+            
+            <div class="prinsip-container">
+                <div class="prinsip-card">
+                    <div class="prinsip-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Kolaborasi & Komunitas</h3>
+                    <p>Saya percaya bahwa kolaborasi dengan komunitas dapat mempercepat proses belajar dan menghasilkan solusi yang lebih baik. Dengan berbagi pengetahuan dan pengalaman, kita dapat menciptakan ekosistem yang saling mendukung dan berkembang bersama.</p>
+                </div>
+                
+                <div class="prinsip-card">
+                    <div class="prinsip-icon">
+                        <i class="fas fa-share-alt"></i>
+                    </div>
+                    <h3>Berbagi Pengetahuan</h3>
+                    <p>Pengetahuan yang dibagikan akan berkembang dan memberikan manfaat lebih besar. Saya aktif berpartisipasi dalam forum desain, berbagi resources, dan memberikan feedback untuk membantu sesama designer meningkatkan keterampilan mereka.</p>
+                </div>
+                
+                <div class="prinsip-card">
+                    <div class="prinsip-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Transparansi & Keterbukaan</h3>
+                    <p>Saya menerapkan prinsip transparansi dalam proses desain dengan mendokumentasikan setiap tahapan secara terbuka. Ini memungkinkan orang lain untuk belajar dari pengalaman saya dan memberikan masukan berharga untuk perbaikan.</p>
+                </div>
+                
+                <div class="prinsip-card">
+                    <div class="prinsip-icon">
+                        <i class="fas fa-universal-access"></i>
+                    </div>
+                    <h3>Aksesibilitas & Inklusivitas</h3>
+                    <p>Saya berkomitmen menciptakan desain yang dapat diakses oleh semua kalangan, termasuk mereka dengan keterbatasan tertentu. Semangat inklusivitas open source menginspirasi saya untuk membuat produk yang benar-benar untuk semua orang.</p>
+                </div>
+            </div>
+            
+            <div class="prioritas-section">
+                <h2>Prioritas Implementasi Open Source</h2>
+                <div class="prioritas-grid">
+                    <div class="prioritas-item">
+                        <h4><i class="fas fa-toolbox"></i> Pemanfaatan Resources</h4>
+                        <p>Memanfaatkan UI kit, icon set, dan template open source secara legal untuk mempercepat proses desain tanpa mengorbankan orisinalitas karya.</p>
+                    </div>
+                    
+                    <div class="prioritas-item">
+                        <h4><i class="fas fa-hands-helping"></i> Kontribusi Komunitas</h4>
+                        <p>Aktif berkontribusi pada komunitas desain dengan berbagi pengetahuan, memberikan feedback konstruktif, dan berpartisipasi dalam diskusi.</p>
+                    </div>
+                    
+                    <div class="prioritas-item">
+                        <h4><i class="fas fa-book"></i> Dokumentasi Terbuka</h4>
+                        <p>Mendokumentasikan proses desain secara detail dan terbuka sehingga dapat dipelajari dan dikembangkan lebih lanjut oleh orang lain.</p>
+                    </div>
+                    
+                    <div class="prioritas-item">
+                        <h4><i class="fas fa-code"></i> Tools Open Source</h4>
+                        <p>Menggunakan tools open source ketika memungkinkan, sambil tetap mengembangkan keterampilan menggunakan tools profesional standar industri.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="btn-container">
+                <a href="index.html" class="btn">Kembali ke Home</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Najlaa Nafisha Aulia. All Rights Reserved.</p>
+            <p>Mahasiswa PSTI Universitas Lampung - 2355061001</p>
+        </div>
+    </footer>
+</body>
+</html>

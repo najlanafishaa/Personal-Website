@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisis Bisnis - Najlaa Nafisha Aulia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #4A6FA5;
+            --secondary: #6B8CBC;
+            --light: #F0F4F8;
+            --dark: #2C3E50;
+            --text: #34495E;
+        }
+
+        body {
+            background: #f8fafc;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 15px rgba(74, 111, 165, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            background: rgba(74, 111, 165, 0.1);
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 8rem 0 4rem;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 4rem 0;
+        }
+
+        .analysis-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 3rem;
+        }
+
+        .analysis-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .analysis-card h2 {
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 1.8rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .swot-grid, .porter-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .swot-item, .porter-item {
+            padding: 1.5rem;
+            border-radius: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .swot-item:hover, .porter-item:hover {
+            transform: translateX(5px);
+        }
+
+        .strengths {
+            background: rgba(46, 204, 113, 0.08);
+            border-left: 4px solid #2ecc71;
+        }
+
+        .weaknesses {
+            background: rgba(231, 76, 60, 0.08);
+            border-left: 4px solid #e74c3c;
+        }
+
+        .opportunities {
+            background: rgba(52, 152, 219, 0.08);
+            border-left: 4px solid #3498db;
+        }
+
+        .threats {
+            background: rgba(243, 156, 18, 0.08);
+            border-left: 4px solid #f39c12;
+        }
+
+        .swot-item h3, .porter-item h3 {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            font-size: 1.1rem;
+        }
+
+        .swot-item h3 i, .porter-item h3 i {
+            margin-right: 8px;
+            font-size: 1rem;
+        }
+
+        .swot-item p, .porter-item p {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--text);
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            font-weight: 600;
+            box-shadow: 0 5px 20px rgba(74, 111, 165, 0.3);
+        }
+
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(74, 111, 165, 0.4);
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .analysis-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .analysis-card {
+                padding: 2rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo"></div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="tentang.html">Tentang Saya</a></li>
+                    <li><a href="kekuatan.html">Kekuatan Pendatar</a></li>
+                    <li><a href="kapita.html">Kapita Selekta</a></li>
+                    <li><a href="analisis.html">Analisis Bisnis</a></li>
+                    <li><a href="filosofi.html">Filosofi Open Source</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Analisis Strategi Bisnis</h1>
+            <p>Penerapan SWOT Analysis dan Porter's Five Forces dalam konteks UI/UX Design</p>
+        </div>
+    </section>
+
+    <section class="content">
+        <div class="container">
+            <div class="analysis-container">
+                <div class="analysis-card">
+                    <h2>SWOT Analysis</h2>
+                    <div class="swot-grid">
+                        <div class="swot-item strengths">
+                            <h3><i class="fas fa-check-circle"></i> Kekuatan (Strengths)</h3>
+                            <p>Memiliki kreativitas dalam merancang antarmuka yang menarik, terbiasa menggunakan perangkat lunak desain seperti Figma, Adobe XD, dan Canva, menguasai prinsip dasar desain, serta memiliki minat yang tinggi pada bidang UI/UX.</p>
+                        </div>
+                        <div class="swot-item weaknesses">
+                            <h3><i class="fas fa-exclamation-circle"></i> Kelemahan (Weaknesses)</h3>
+                            <p>Pengalaman dalam proyek nyata di bidang UI/UX masih terbatas, kemampuan riset pengguna dan uji kegunaan belum maksimal, dokumentasi desain masih kurang konsisten, dan cenderung lebih menekankan aspek estetika dibandingkan aspek teknis implementasi.</p>
+                        </div>
+                        <div class="swot-item opportunities">
+                            <h3><i class="fas fa-bullseye"></i> Peluang (Opportunities)</h3>
+                            <p>Tersedia banyak referensi gratis seperti UI kit, tutorial, dan template, bidang UI/UX dibutuhkan di hampir seluruh jenis aplikasi, hasil rancangan dapat dijadikan portofolio kerja, serta adanya kesempatan mengikuti lomba, workshop, dan komunitas UI/UX.</p>
+                        </div>
+                        <div class="swot-item threats">
+                            <h3><i class="fas fa-shield-alt"></i> Ancaman (Threats)</h3>
+                            <p>Persaingan dengan desainer lain yang lebih berpengalaman cukup tinggi, tren desain selalu berubah dengan cepat, perkembangan perangkat lunak desain menuntut pembelajaran berkelanjutan, serta risiko kemiripan desain apabila terlalu bergantung pada template instan.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="analysis-card">
+                    <h2>Porter's Five Forces</h2>
+                    <div class="porter-grid">
+                        <div class="porter-item">
+                            <h3><i class="fas fa-user-plus"></i> Ancaman Pendatang Baru</h3>
+                            <p>Akses mudah terhadap perangkat lunak desain gratis seperti Figma dan Canva membuat semakin banyak individu yang mempelajari UI/UX, sehingga tingkat persaingan meningkat.</p>
+                        </div>
+                        <div class="porter-item">
+                            <h3><i class="fas fa-tools"></i> Kekuatan Pemasok</h3>
+                            <p>Pemasok dalam konteks ini adalah perangkat lunak desain, komunitas, dan sumber pembelajaran. Karena banyak tersedia secara gratis, daya tawar pemasok relatif rendah.</p>
+                        </div>
+                        <div class="porter-item">
+                            <h3><i class="fas fa-users"></i> Kekuatan Pembeli/Pengguna</h3>
+                            <p>Pihak yang termasuk pembeli adalah dosen pembimbing, pengguna aplikasi, dan pihak industri. Mereka memiliki daya tawar tinggi karena mengharapkan desain yang sesuai kebutuhan dan mudah digunakan.</p>
+                        </div>
+                        <div class="porter-item">
+                            <h3><i class="fas fa-exchange-alt"></i> Ancaman Produk Pengganti</h3>
+                            <p>Ketersediaan template instan pada Figma dan Canva dapat mengurangi orisinalitas desain jika tidak digunakan dengan bijak.</p>
+                        </div>
+                        <div class="porter-item">
+                            <h3><i class="fas fa-trophy"></i> Persaingan Sesama</h3>
+                            <p>Persaingan dengan mahasiswa maupun desainer lain dalam menghasilkan rancangan UI/UX terbaik cukup tinggi, menuntut keunikan dan kualitas yang konsisten.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="btn-container">
+                <a href="filosofi.html" class="btn">Lihat Filosofi Open Source</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Najlaa Nafisha Aulia. All Rights Reserved.</p>
+            <p>Mahasiswa PSTI Universitas Lampung - 2355061001</p>
+        </div>
+    </footer>
+</body>
+</html>

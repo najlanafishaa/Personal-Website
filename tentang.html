@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Saya - Najlaa Nafisha Aulia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #4A6FA5;
+            --secondary: #6B8CBC;
+            --light: #F0F4F8;
+            --dark: #2C3E50;
+            --text: #34495E;
+        }
+
+        body {
+            background: #f8fafc;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 15px rgba(74, 111, 165, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            background: rgba(74, 111, 165, 0.1);
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 8rem 0 4rem;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 4rem 0;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-img {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .about-img:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-text h2 {
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            color: var(--text);
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .info-list {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .info-list li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            font-size: 1.1rem;
+        }
+
+        .info-list i {
+            color: var(--primary);
+            margin-right: 15px;
+            font-size: 1.2rem;
+            width: 25px;
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            font-weight: 600;
+            box-shadow: 0 5px 20px rgba(74, 111, 165, 0.3);
+        }
+
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(74, 111, 165, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo"></div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="tentang.html">Tentang Saya</a></li>
+                    <li><a href="kekuatan.html">Kekuatan Pendatar</a></li>
+                    <li><a href="kapita.html">Kapita Selekta</a></li>
+                    <li><a href="analisis.html">Analisis Bisnis</a></li>
+                    <li><a href="filosofi.html">Filosofi Open Source</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Tentang Saya</h1>
+            <p>Profil dan latar belakang pendidikan</p>
+        </div>
+    </section>
+
+    <section class="content">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-img">
+                    <img src="WhatsApp Image 2025-10-06 at 20.35.43_6521ed24.jpg" alt="Najlaa Nafisha Aulia">
+                </div>
+                <div class="about-text">
+                    <h2>UI/UX Designer & Mahasiswa PSTI</h2>
+                    <p>Saya adalah mahasiswa Program Studi Teknik Informatika (PSTI) Universitas Lampung yang sedang menempuh pendidikan dengan fokus pada bidang Rekayasa Perangkat Lunak. Saya memiliki minat yang besar dalam menciptakan desain yang tidak hanya estetis tetapi juga fungsional dan mudah digunakan.</p>
+                    <p>Dengan kreativitas sebagai kekuatan utama, saya berusaha untuk selalu menghasilkan solusi desain yang inovatif dan sesuai dengan kebutuhan pengguna. Saya percaya bahwa desain yang baik dapat meningkatkan pengalaman pengguna secara signifikan.</p>
+                    
+                    <ul class="info-list">
+                        <li><i class="fas fa-user-graduate"></i> <strong>Pendidikan:</strong>  Universitas Lampung</li>
+                        <li><i class="fas fa-palette"></i> <strong>Minat:</strong> UI/UX Design, Web Development, Creative Problem Solving</li>
+                        <li><i class="fas fa-tools"></i> <strong>Tools:</strong> Figma, Adobe XD, Canva, HTML/CSS</li>
+                    </ul>
+                    
+                    <a href="kekuatan.html" class="btn">Lihat Kekuatan Saya</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Najlaa Nafisha Aulia. All Rights Reserved.</p>
+            <p>Mahasiswa PSTI Universitas Lampung - 2355061001</p>
+        </div>
+    </footer>
+</body>
+</html>

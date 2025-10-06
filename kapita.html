@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kapita Selekta - Najlaa Nafisha Aulia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #4A6FA5;
+            --secondary: #6B8CBC;
+            --light: #F0F4F8;
+            --dark: #2C3E50;
+            --text: #34495E;
+        }
+
+        body {
+            background: #f8fafc;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 15px rgba(74, 111, 165, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            background: rgba(74, 111, 165, 0.1);
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 8rem 0 4rem;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 4rem 0;
+        }
+
+        .kapita-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .kapita-card {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+            border-top: 5px solid var(--primary);
+        }
+
+        .kapita-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(74, 111, 165, 0.2);
+        }
+
+        .kapita-card i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .kapita-card h3 {
+            color: var(--dark);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .kapita-card p {
+            color: var(--text);
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            font-weight: 600;
+            box-shadow: 0 5px 20px rgba(74, 111, 165, 0.3);
+        }
+
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(74, 111, 165, 0.4);
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo"></div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="tentang.html">Tentang Saya</a></li>
+                    <li><a href="kekuatan.html">Kekuatan Pendatar</a></li>
+                    <li><a href="kapita.html">Kapita Selekta</a></li>
+                    <li><a href="analisis.html">Analisis Bisnis</a></li>
+                    <li><a href="filosofi.html">Filosofi Open Source</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Konsep Kapita Selekta</h1>
+            <p>Pemahaman tentang topik-topik penting dalam Rekayasa Perangkat Lunak (RPL)</p>
+        </div>
+    </section>
+
+    <section class="content">
+        <div class="container">
+            <div class="kapita-grid">
+                <div class="kapita-card">
+                    <i class="fas fa-list-check"></i>
+                    <h3>Software Requirements</h3>
+                    <p>Memahami dan mendefinisikan kebutuhan pengguna secara jelas sehingga sistem yang dibuat benar-benar sesuai dengan permasalahan yang ada.</p>
+                </div>
+                <div class="kapita-card">
+                    <i class="fas fa-pencil-ruler"></i>
+                    <h3>Software Design</h3>
+                    <p>Merancang struktur sistem, alur kerja, dan antarmuka yang efisien dan mudah digunakan dengan pendekatan UI/UX.</p>
+                </div>
+                <div class="kapita-card">
+                    <i class="fas fa-code"></i>
+                    <h3>Software Construction</h3>
+                    <p>Mengimplementasikan rancangan ke dalam bentuk kode program yang dapat dijalankan dengan standar pengkodean yang baik.</p>
+                </div>
+                <div class="kapita-card">
+                    <i class="fas fa-vial"></i>
+                    <h3>Software Testing</h3>
+                    <p>Memastikan sistem bebas dari error, berjalan sesuai harapan, dan memiliki kualitas yang baik melalui berbagai metode pengujian.</p>
+                </div>
+                <div class="kapita-card">
+                    <i class="fas fa-tasks"></i>
+                    <h3>Software Engineering Management</h3>
+                    <p>Mengelola jalannya proyek, baik dari sisi waktu, tim, maupun sumber daya, agar proyek dapat diselesaikan secara tepat waktu dan terarah.</p>
+                </div>
+            </div>
+            
+            <div class="btn-container">
+                <a href="analisis.html" class="btn">Lihat Analisis Bisnis</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Najlaa Nafisha Aulia. All Rights Reserved.</p>
+            <p>Mahasiswa PSTI Universitas Lampung - 2355061001</p>
+        </div>
+    </footer>
+</body>
+</html>
